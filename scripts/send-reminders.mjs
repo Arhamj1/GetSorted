@@ -29,6 +29,8 @@ if (DEMO && !DRY && !TO_OVERRIDE) {
   process.exit(1);
 }
 const APP_URL = process.env.APP_URL || '';
+// The repository's Actions logs are public, so addresses are masked in all output: a•••@gmail.com
+const mask = e => { const [u, d] = String(e).split('@'); return d ? `${u.slice(0, 1)}•••@${d}` : '•••'; };
 const TZ = 'Asia/Kolkata';
 const OFFSETS = [3, 0]; // days before renewal
 
@@ -259,18 +261,18 @@ async function main() {
       mkdirSync('reminder-previews', { recursive: true });
       const file = `reminder-previews/${user.email.replace(/[^a-z0-9@._-]/gi, '_')}.html`;
       writeFileSync(file, mail.html);
-      console.log(`  would email ${to}: "${mail.subject}" → ${file}`);
+      console.log(`  would email ${mask(to)}: "${mail.subject}"${process.env.CI ? '' : ` → ${file}`}`);
       emails++;
       continue;
     }
     try {
       await send({ to, subject: mail.subject, html: mail.html, text: mail.text });
       if (!TO_OVERRIDE) await Promise.all(items.filter(i => i.sub.ref).map(i => markSent(i.sub.ref, i.key)));
-      console.log(`  sent to ${to}: "${mail.subject}"`);
+      console.log(`  sent to ${mask(to)}: "${mail.subject}"`);
       emails++;
     } catch (err) {
       failed++;
-      console.error(`  FAILED for ${user.email}: ${err.message}`);
+      console.error(`  FAILED for ${mask(user.email)}: ${err.message}`);
     }
   }
   console.log(`Done. ${emails} email${emails === 1 ? '' : 's'} ${DRY ? 'previewed' : 'sent'}, ${skipped} user${skipped === 1 ? '' : 's'} skipped, ${failed} failed.`);

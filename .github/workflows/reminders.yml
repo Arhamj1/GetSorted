@@ -10,11 +10,11 @@ on:
         type: boolean
         default: false
       to:
-        description: "Send every email to this address instead (testing)"
+        description: "Send every email to this address instead (testing). Shows in the public log; leave empty to use the TEST_EMAIL secret"
         type: string
         default: ""
       demo:
-        description: "Demo: send one sample reminder (needs 'to'). Tests Gmail without touching real data"
+        description: "Demo: send one sample reminder to 'to' or the TEST_EMAIL secret. Tests Gmail without touching real data"
         type: boolean
         default: false
 
@@ -43,4 +43,5 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           APP_URL: ${{ vars.APP_URL }}
-          TEST_TO: ${{ inputs.to }}
+          # A secret is masked in the public log; the 'to' input is not
+          TEST_TO: ${{ inputs.to || (inputs.demo && secrets.TEST_EMAIL) || '' }}
