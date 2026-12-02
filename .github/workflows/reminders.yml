@@ -13,6 +13,10 @@ on:
         description: "Send every email to this address instead (testing)"
         type: string
         default: ""
+      demo:
+        description: "Demo: send one sample reminder (needs 'to'). Tests Gmail without touching real data"
+        type: boolean
+        default: false
 
 concurrency:
   group: reminders
@@ -33,7 +37,7 @@ jobs:
       - run: npm ci
 
       - name: Send reminders
-        run: node scripts/send-reminders.mjs ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/send-reminders.mjs ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.demo && '--demo' || '' }}
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}

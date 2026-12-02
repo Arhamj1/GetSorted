@@ -23,6 +23,11 @@ const argv = process.argv.slice(2);
 const DRY  = argv.includes('--dry-run');
 const DEMO = argv.includes('--demo');
 const TO_OVERRIDE = (argv.find(a => a.startsWith('--to=')) || '').slice(5) || process.env.TEST_TO || '';
+// Demo data belongs to a made-up user, so a real demo send must go to a test address
+if (DEMO && !DRY && !TO_OVERRIDE) {
+  console.error('--demo sends need a test address: pass --to=you@example.com (or the "to" input in GitHub Actions).');
+  process.exit(1);
+}
 const APP_URL = process.env.APP_URL || '';
 const TZ = 'Asia/Kolkata';
 const OFFSETS = [3, 0]; // days before renewal
