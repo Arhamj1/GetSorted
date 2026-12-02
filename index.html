@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="royal">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.gstatic.com https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://accounts.google.com https://www.gstatic.com wss://*.firebaseio.com https://*.firebaseio.com; frame-src https://accounts.google.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <title>GetSorted — Every subscription, sorted.</title>
 <meta name="description" content="GetSorted tracks your recurring subscriptions, forecasts what you'll spend and warns you before every renewal." />
-<meta name="theme-color" content="#09090B" />
+<meta name="theme-color" content="#1B3B7D" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0E11'/%3E%3Cg fill='none' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 14a12 12 0 0 1 0 24h-10l22 16' stroke='%23F4F4F6'/%3E%3Cpath d='M16 14H48' stroke='%238B7CFF'/%3E%3Cpath d='M16 26H40' stroke='%23FF7A6B'/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -579,18 +579,7 @@ html.gsap .btn,html.gsap .svc-opt,html.gsap .icon-btn{transition-property:backgr
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
-<!-- Colour-theme preview: ?theme=seal or ?theme=royal (remembered on this device) -->
-<script>
-(function () {
-  try {
-    var q = new URLSearchParams(location.search).get('theme');
-    if (q) localStorage.setItem('gs-theme', q);
-    var t = q || localStorage.getItem('gs-theme');
-    if (t && t !== 'midnight') document.documentElement.setAttribute('data-theme', t);
-  } catch (e) {}
-})();
-</script>
-<link rel="stylesheet" href="themes.css?v=5" />
+<link rel="stylesheet" href="themes.css?v=7" />
 </head>
 <body>
 
@@ -929,7 +918,7 @@ html.gsap .btn,html.gsap .svc-opt,html.gsap .icon-btn{transition-property:backgr
 
 <div id="toasts" aria-live="polite"></div>
 
-<script src="gmail-import.js?v=5"></script>
+<script src="gmail-import.js?v=6"></script>
 <script>
 /* ════════════════════════════════════════════
    CATALOGUE
@@ -2166,7 +2155,7 @@ if (new URLSearchParams(location.search).has('demo')) enterDemo();
 /* If Firebase can't load (offline / blocked), don't leave the splash up */
 setTimeout(() => { if (!$('splash').classList.contains('gone')) showLogin(); }, 5000);
 </script>
-<script src="motion.js?v=5"></script>
+<script src="motion.js?v=6"></script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -2396,25 +2385,6 @@ window.logout = () => {
   if (isDemo) { exitDemo(); return; }
   signOut(auth);
 };
-</script>
-<!-- Theme preview switcher -->
-<div class="theme-switch" role="group" aria-label="Colour theme">
-  <button type="button" data-t="midnight"><i style="background:linear-gradient(135deg,#17171B,#8B7CFF)"></i>Midnight</button>
-  <button type="button" data-t="seal"><i style="background:linear-gradient(135deg,#DBF2FC,#072D59 60%,#FD6E88)"></i>Seal</button>
-  <button type="button" data-t="royal"><i style="background:linear-gradient(135deg,#234C9F 55%,#EDB158)"></i>Royal</button>
-</div>
-<script>
-(function () {
-  var cur = document.documentElement.getAttribute('data-theme') || 'midnight';
-  document.querySelectorAll('.theme-switch button').forEach(function (b) {
-    b.setAttribute('aria-pressed', String(b.dataset.t === cur));
-    b.addEventListener('click', function () {
-      var u = new URL(location.href);
-      u.searchParams.set('theme', b.dataset.t);
-      location.href = u.toString();
-    });
-  });
-})();
 </script>
 </body>
 </html>
