@@ -1,0 +1,73 @@
+/* ═══════════════════════════════════════════════════════════════
+   GetSorted colour theme: Royal (royal blue, white, sunglow gold)
+   The base variables live in index.html; these override them because
+   <html data-theme="royal"> is always set.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ═══════════════ ROYAL — Royal Blue · White · Sunglow Gold ═══════════════
+   Deep blue, full-page fluted glass, a blurred gold glow behind it */
+:root[data-theme="royal"]{
+  --bg:#1B3B7D; --panel:rgba(255,255,255,.07); --panel-2:rgba(255,255,255,.13); --panel-3:rgba(255,255,255,.2);
+  --line:rgba(255,255,255,.14); --line-2:rgba(255,255,255,.22); --line-3:rgba(255,255,255,.38);
+  --text:#FCFFFF; --text-2:rgba(252,255,255,.84); --text-3:rgba(252,255,255,.64);
+  --accent:#EDB158; --accent-ink:#10264F; --accent-soft:rgba(237,177,88,.2);
+  --warn:#FFD08A; --warn-soft:rgba(255,208,138,.18);
+  --danger:#FF6B78; --danger-soft:rgba(255,107,120,.2); --danger-text:#FFD3D7;
+  --shadow:0 1px 0 rgba(255,255,255,.14) inset,0 30px 70px -30px rgba(8,24,62,.7);
+  --chart-text:rgba(252,255,255,.72); --chart-grid:rgba(255,255,255,.1); --chart-bar:rgba(255,255,255,.22); --chart-empty:rgba(255,255,255,.14);
+  --chart-hi:#EDB158; --chart-hi-soft:rgba(237,177,88,.55); --chart-cut:#1C3D80;
+  --tip-bg:#132C5E; --tip-border:rgba(255,255,255,.16); --tip-title:rgba(252,255,255,.7); --tip-body:#FCFFFF;
+}
+[data-theme="royal"] body{background:linear-gradient(165deg,#2A5BC4 0%,#234C9F 34%,#1B3B7D 70%,#12285A 100%) fixed}
+/* Blurred gold "motion" glow with a dark navy core, like the reference */
+[data-theme="royal"] body::before{
+  background:
+    radial-gradient(440px 340px at 26% 34%,rgba(255,206,120,.95),transparent 66%),
+    radial-gradient(560px 300px at 38% 52%,rgba(237,177,88,.75),transparent 68%),
+    radial-gradient(360px 420px at 52% 30%,rgba(6,16,40,.8),transparent 66%),
+    radial-gradient(700px 500px at 92% 90%,rgba(237,177,88,.22),transparent 66%);
+  filter:blur(46px)}
+/* Full-page fluted glass ribs */
+[data-theme="royal"] body::after{opacity:1;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.075) 0,rgba(255,255,255,0) 8px,rgba(8,24,62,.12) 20px,rgba(255,255,255,.075) 22px);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* Frosted glass surfaces */
+[data-theme="royal"] .topbar{background:rgba(22,48,104,.6);border-bottom-color:rgba(255,255,255,.12)}
+[data-theme="royal"] .panel,[data-theme="royal"] .kpis{backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);border-color:rgba(255,255,255,.2)}
+[data-theme="royal"] .overlay{background:rgba(4,12,32,.55)}
+[data-theme="royal"] .modal{background:rgba(24,52,112,.94);backdrop-filter:blur(28px) saturate(160%);border-color:rgba(255,255,255,.18);box-shadow:0 40px 100px -24px rgba(2,8,24,.9)}
+[data-theme="royal"] .dd-menu,[data-theme="royal"] .menu{background:rgba(18,42,92,.97);border-color:rgba(255,255,255,.18)}
+[data-theme="royal"] .bank-panel{background:rgba(18,42,92,.98)}
+/* Date picker: solid so the form behind doesn't show through */
+[data-theme="royal"] .flatpickr-calendar{background:#16326A!important;border-color:rgba(255,255,255,.18)!important;box-shadow:0 30px 70px -16px rgba(2,8,24,.9)!important}
+[data-theme="royal"] .flatpickr-day.today{border-color:rgba(237,177,88,.6)!important}
+[data-theme="royal"] .flatpickr-day:hover:not(.selected){background:rgba(255,255,255,.1)!important;border-color:transparent!important}
+[data-theme="royal"] .toast{background:#FCFFFF;color:#1B3F8A;border-color:transparent}
+[data-theme="royal"] .avatar{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3)}
+[data-theme="royal"] .pv-card{background:rgba(255,255,255,.1)}
+[data-theme="royal"] .toggle-group button[aria-pressed="true"]{background:#FCFFFF;color:#1E4AA0;box-shadow:none}
+[data-theme="royal"] .filter.on{background:#FCFFFF;color:#1E4AA0;border-color:#FCFFFF}
+[data-theme="royal"] .svc-opt[aria-pressed="true"]{box-shadow:0 0 0 3px rgba(237,177,88,.35)}
+
+/* Buttons: white pill like "Try for Free", gold accents */
+[data-theme="royal"] .btn-primary{background:#FCFFFF;color:#1E4AA0;text-shadow:none;box-shadow:0 10px 30px -10px rgba(6,18,48,.6)}
+[data-theme="royal"] .btn-primary:hover{background:#FFF6E6}
+[data-theme="royal"] .btn-secondary{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.26)}
+
+/* Type */
+/* Greeting and the big monthly number sit on light blue and the gold glow,
+   so they use deep navy ink instead of white/cream to stand out */
+[data-theme="royal"] .greet h1{font-weight:600;letter-spacing:-.045em;color:#FFD58C;text-shadow:0 2px 24px rgba(6,16,40,.45)}
+[data-theme="royal"] .greet h1 em{color:#FFFFFF;font-weight:400}
+[data-theme="royal"] .kpi:first-child .kpi-val{color:#0B1D47;font-weight:800}
+[data-theme="royal"] .hero-title em{color:#EDB158}
+[data-theme="royal"] .chip.danger{color:#FFC2C6}
+/* Logo: the violet bar becomes gold so it shows on blue */
+[data-theme="royal"] #gsMark path[stroke="#8B7CFF"]{stroke:#EDB158}
+
+/* Login: the form sits on a frosted glass card, title in the same gold as the dashboard greeting */
+[data-theme="royal"] .auth-card{width:min(440px,100%);padding:40px 36px;border-radius:28px;background:rgba(22,48,104,.45);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 40px 90px -30px rgba(4,12,32,.8)}
+[data-theme="royal"] .auth-card h1{color:#FFD58C}
+[data-theme="royal"] .auth-card .input{background:rgba(8,22,56,.35)}
+@media (max-width:520px){[data-theme="royal"] .auth-card{padding:28px 20px;border-radius:22px}}
