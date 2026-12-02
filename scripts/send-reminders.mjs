@@ -17,7 +17,25 @@
  *   GMAIL_APP_PASSWORD        16-character Google app password for that account
  *   APP_URL                   (optional) link to the live site, shown as a button
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+
+/* Images are embedded in the email itself (cid:), so Gmail shows them without
+   loading anything from the web (and Gmail can't show SVG). They are PNG copies
+   of the website's own logo and of the same service tiles the app shows.
+   Previews swap cid: for data: URLs. */
+const SERVICE_LOGOS = {
+  'Netflix':'netflix', 'Amazon Prime Video':'primevideo', 'JioHotstar':'jiohotstar', 'SonyLiv':'sonyliv',
+  'Zee5':'zee5', 'YouTube Premium':'youtube', 'Spotify':'spotify', 'Apple Music':'applemusic',
+  'ChatGPT':'chatgpt', 'Gemini':'gemini', 'Claude':'claude', 'Zomato Gold':'zomato',
+  'Swiggy One':'swiggy', 'Notion':'notion', 'iCloud+':'icloud',
+};
+const imgCache = new Map();
+function emailImage(slug) {
+  if (!imgCache.has(slug)) imgCache.set(slug, readFileSync(new URL(`../assets/email/${slug}.png`, import.meta.url)));
+  return { filename: `${slug}.png`, content: imgCache.get(slug), cid: `${slug}@getsorted`, contentDisposition: 'inline' };
+}
+const inlineImages = html => [...new Set([...html.matchAll(/cid:([a-z0-9]+)@getsorted/g)].map(m => m[1]))].map(emailImage);
+const previewHtml = html => html.replace(/cid:([a-z0-9]+)@getsorted/g, (_, slug) => 'data:image/png;base64,' + emailImage(slug).content.toString('base64'));
 
 const argv = process.argv.slice(2);
 const DRY  = argv.includes('--dry-run');
@@ -97,11 +115,13 @@ function buildEmail(email, items) {
       : `<span style="color:#D97706;font-weight:600">Pay manually</span> · ${pay}`;
     const pill = days === 0
       ? `<span style="display:inline-block;padding:3px 9px;border-radius:999px;background:#FEE2E2;color:#B91C1C;font-size:11px;font-weight:600">Today</span>`
-      : `<span style="display:inline-block;padding:3px 9px;border-radius:999px;background:#EDE9FE;color:#5B21B6;font-size:11px;font-weight:600">In ${days} days</span>`;
+      : `<span style="display:inline-block;padding:3px 9px;border-radius:999px;background:#E6EDFB;color:#1E4AA0;font-size:11px;font-weight:600">In ${days} days</span>`;
     return `
       <tr><td style="padding:14px 0;border-top:1px solid #EEEEF2">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-          <td width="44" valign="middle"><div style="width:40px;height:40px;border-radius:11px;background:${b.color};color:#fff;font:600 14px/40px -apple-system,Segoe UI,Arial,sans-serif;text-align:center">${esc(b.letters)}</div></td>
+          <td width="44" valign="middle">${SERVICE_LOGOS[sub.name]
+            ? `<img src="cid:${SERVICE_LOGOS[sub.name]}@getsorted" width="40" height="40" alt="" style="display:block;width:40px;height:40px;border:0;border-radius:11px">`
+            : `<div style="width:40px;height:40px;border-radius:11px;background:${b.color};color:#fff;font:600 14px/40px -apple-system,Segoe UI,Arial,sans-serif;text-align:center">${esc(b.letters)}</div>`}</td>
           <td valign="middle" style="padding-left:12px;font-family:-apple-system,Segoe UI,Arial,sans-serif">
             <div style="font-size:15px;font-weight:600;color:#18181B">${esc(sub.name)} &nbsp;${pill}</div>
             <div style="font-size:12.5px;color:#71717A;margin-top:3px">${niceDate(due)} · ${note}</div>
@@ -124,16 +144,19 @@ function buildEmail(email, items) {
 <div style="display:none;max-height:0;overflow:hidden">${esc(subject)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F4F7"><tr><td align="center" style="padding:32px 16px">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
-    <tr><td style="padding:0 4px 18px;font-family:-apple-system,Segoe UI,Arial,sans-serif">
-      <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-        <td><div style="width:28px;height:28px;border-radius:8px;background:#7C6CF5;text-align:center;font:700 15px/28px Arial,sans-serif;color:#fff">≡</div></td>
-        <td style="padding-left:9px;font-size:16px;font-weight:700;color:#18181B;letter-spacing:-.2px">GetSorted</td>
-      </tr></table>
-    </td></tr>
     <tr><td style="background:#FFFFFF;border-radius:18px;border:1px solid #E7E7EC;overflow:hidden">
-      <div style="height:4px;background:linear-gradient(90deg,#9A8DFF,#6E5CF0)"></div>
+      <!-- Header: the website's logo and wordmark on the same royal blue as the site -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+        <td bgcolor="#234C9F" style="background-color:#234C9F;background-image:linear-gradient(135deg,#2A5BC4 0%,#234C9F 45%,#1B3B7D 100%);padding:18px 28px;border-radius:18px 18px 0 0;font-family:-apple-system,Segoe UI,Arial,sans-serif">
+          <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+            <td valign="middle"><img src="cid:mark@getsorted" width="40" height="40" alt="GetSorted" style="display:block;width:40px;height:40px;border:0"></td>
+            <td valign="middle" style="padding-left:10px;font-size:21px;font-weight:700;color:#FCFFFF;letter-spacing:-.4px">GetSorted</td>
+          </tr></table>
+        </td>
+      </tr></table>
+      <div style="height:3px;background-color:#EDB158;background-image:linear-gradient(90deg,#FFD58C,#EDB158)"></div>
       <div style="padding:28px 28px 8px;font-family:-apple-system,Segoe UI,Arial,sans-serif">
-        <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7C6CF5;font-weight:600">Renewal reminder</div>
+        <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#234C9F;font-weight:600">Renewal reminder</div>
         <h1 style="margin:8px 0 10px;font-size:23px;line-height:1.25;color:#18181B;letter-spacing:-.4px">Hi ${esc(hello)}, heads-up before you're charged</h1>
         <p style="margin:0;font-size:14.5px;line-height:1.6;color:#52525B">${lead}</p>
       </div>
@@ -260,13 +283,13 @@ async function main() {
     if (DRY) {
       mkdirSync('reminder-previews', { recursive: true });
       const file = `reminder-previews/${user.email.replace(/[^a-z0-9@._-]/gi, '_')}.html`;
-      writeFileSync(file, mail.html);
+      writeFileSync(file, previewHtml(mail.html));
       console.log(`  would email ${mask(to)}: "${mail.subject}"${process.env.CI ? '' : ` → ${file}`}`);
       emails++;
       continue;
     }
     try {
-      await send({ to, subject: mail.subject, html: mail.html, text: mail.text });
+      await send({ to, subject: mail.subject, html: mail.html, text: mail.text, attachments: inlineImages(mail.html) });
       if (!TO_OVERRIDE) await Promise.all(items.filter(i => i.sub.ref).map(i => markSent(i.sub.ref, i.key)));
       console.log(`  sent to ${mask(to)}: "${mail.subject}"`);
       emails++;
