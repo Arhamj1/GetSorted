@@ -98,7 +98,7 @@
       y: 0, opacity: 1, duration: .5, ease: EASE, delay: .12, clearProps: 'transform,opacity',
       stagger: { each: .025, grid: 'auto', from: 'start' }
     });
-    const fields = q('.modal-body > .field, .modal-body > .row2, .modal-body > .grid2', modal);
+    const fields = q('.modal-body > .field, .modal-body > .row2, .modal-body > .grid2, .about-hero > *, .about-card, .about-foot', modal);
     if (fields.length) gsap.fromTo(fields, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: EASE, delay: .2, stagger: .04, clearProps: 'transform,opacity' });
   });
 

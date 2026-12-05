@@ -397,6 +397,39 @@ html.gsap .btn,html.gsap .svc-opt,html.gsap .icon-btn{transition-property:backgr
 .modal-body{padding:24px 32px;overflow-y:auto}
 .modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:18px 32px;border-top:1px solid var(--line)}
 .modal.sm{width:min(460px,100%)}
+/* About: hero with the logo on a gold glow, feature cards, tech chips */
+.modal.about{width:min(640px,100%);position:relative;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin}
+.modal.about>*{flex-shrink:0}
+.modal.about .about-body{overflow:visible}
+.about-close{position:absolute;top:16px;right:16px;z-index:2}
+.about-hero{position:relative;padding:32px 40px 24px;text-align:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.about-hero::before{content:"";position:absolute;inset:-40% -10% auto;height:340px;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 38%,transparent),transparent 72%);filter:blur(10px);pointer-events:none}
+.about-hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0,rgba(255,255,255,0) 7px,rgba(0,0,0,.06) 18px,rgba(255,255,255,.05) 20px);-webkit-mask:linear-gradient(180deg,#000,transparent 85%);mask:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.about-hero>*{position:relative;z-index:1}
+.about-hero .mark{width:56px;height:56px;margin:0 auto 14px;filter:drop-shadow(0 8px 24px color-mix(in srgb,var(--accent) 55%,transparent))}
+.about-eyebrow{display:block;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.about-title{margin:8px 0 12px;font-size:clamp(1.8rem,4.6vw,2.35rem);font-weight:600;letter-spacing:-.04em;line-height:1.3}
+.about-title em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;background:linear-gradient(180deg,#FFE2AE,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.about-lead{max-width:44ch;margin:0 auto;color:var(--text-2);font-size:1rem;line-height:1.65}
+.about-body{padding:24px 28px 26px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.about-card{padding:18px;border-radius:var(--r-lg);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:border-color .2s,transform .2s}
+.about-card:hover{border-color:var(--line-3);transform:translateY(-2px)}
+.about-card.wide{grid-column:1/-1;display:flex;gap:16px;align-items:flex-start}
+.about-ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-bottom:12px;color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 32%,transparent)}
+.about-card.wide .about-ico{flex-shrink:0;margin-bottom:0}
+.about-ico svg{width:19px;height:19px}
+.about-card h3{font-size:1rem;font-weight:650;letter-spacing:-.015em;color:var(--text);margin-bottom:5px}
+.about-card p{font-size:.88rem;line-height:1.55;color:var(--text-2)}
+.about-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.about-foot>span{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+.about-tech{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.about-tech li{padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:600;color:var(--text-2);background:rgba(255,255,255,.07);border:1px solid var(--line)}
+@media (max-width:520px){
+  .about-hero{padding:34px 22px 22px}
+  .about-body{padding:18px 16px 22px}
+  .about-grid{grid-template-columns:1fr}
+}
 .modal.sm .modal-body p{color:var(--text-2);font-size:.97rem}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
 .form-grid .full{grid-column:1/-1}
@@ -903,15 +936,50 @@ html.gsap .btn,html.gsap .svc-opt,html.gsap .icon-btn{transition-property:backgr
 
 <!-- ══════════ ABOUT ══════════ -->
 <div class="overlay" id="aboutOverlay">
-  <div class="modal sm" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
-    <div class="modal-head">
-      <h2 id="aboutTitle">About GetSorted</h2>
-      <button class="icon-btn" type="button" data-close="aboutOverlay" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  <div class="modal about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" aria-describedby="aboutLead">
+    <button class="icon-btn about-close" type="button" data-close="aboutOverlay" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="about-hero">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#gsMark"/></svg>
+      <span class="about-eyebrow" id="aboutTitle">About GetSorted</span>
+      <h2 class="about-title">Every subscription, <em>sorted.</em></h2>
+      <p class="about-lead" id="aboutLead">One calm place for every recurring charge, from streaming and music to AI tools and food memberships, so nothing charges you by surprise.</p>
     </div>
-    <div class="modal-body">
-      <p>GetSorted keeps every recurring charge in one place, from streaming and music to AI tools and food memberships.</p>
-      <p style="margin-top:12px">It forecasts what you'll pay over the next year, breaks spend down by category and flags renewals before they hit, so nothing charges you by surprise.</p>
-      <p style="margin-top:12px;color:var(--text-3);font-size:.9rem">Built with JavaScript, Firebase Auth, Cloud Firestore and Chart.js.</p>
+    <div class="modal-body about-body">
+      <div class="about-grid">
+        <div class="about-card">
+          <span class="about-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+          <h3>Import from Gmail</h3>
+          <p>Finds subscriptions in a year of receipts, even free trials and bundled plans. Read-only, revoked when the scan ends.</p>
+        </div>
+        <div class="about-card">
+          <span class="about-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+          <h3>Reminder emails</h3>
+          <p>A heads-up 3 days before each renewal and on the day. Switch them off any time from the account menu.</p>
+        </div>
+        <div class="about-card">
+          <span class="about-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></span>
+          <h3>See where it goes</h3>
+          <p>A 12-month forecast, spend by category, and everything due this week.</p>
+        </div>
+        <div class="about-card">
+          <span class="about-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>
+          <h3>Auto-pay aware</h3>
+          <p>Auto-pay plans roll over to their next date; manual ones remind you to pay.</p>
+        </div>
+        <div class="about-card wide">
+          <span class="about-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div>
+            <h3>Your data stays yours</h3>
+            <p>Only you can see your subscriptions, and only after verifying your email. Nothing from your inbox is ever stored.</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-foot">
+        <span>Built with</span>
+        <ul class="about-tech">
+          <li>JavaScript</li><li>Firebase Auth</li><li>Cloud Firestore</li><li>Gmail API</li><li>Chart.js</li><li>GSAP</li><li>GitHub Actions</li>
+        </ul>
+      </div>
     </div>
   </div>
 </div>
@@ -2155,7 +2223,7 @@ if (new URLSearchParams(location.search).has('demo')) enterDemo();
 /* If Firebase can't load (offline / blocked), don't leave the splash up */
 setTimeout(() => { if (!$('splash').classList.contains('gone')) showLogin(); }, 5000);
 </script>
-<script src="motion.js?v=6"></script>
+<script src="motion.js?v=7"></script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
